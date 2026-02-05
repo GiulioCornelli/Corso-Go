@@ -3,23 +3,32 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Hello, World!")
+	
+	// slice (array dinamico)
+	var names []string
 
-	num := 10
-	fmt.Println(num)
+	names = append(names, "Davide")
+	names = append(names, "Marco")
+	names = append(names, "Luca")
+	names = append(names, "Matteo")
+	names = append(names, "Andrea")
 
-	var num2 int = 20
-	fmt.Println(num2)
+	fmt.Println("names: ",names,"lunghezza: ",len(names))
 
-	// intero che va da -128 a 127
-	var num3 int8 = 127
-	fmt.Println(num3)
+	// array (dimensione fissa)
+	var ages [3]int = [3]int{25, 30, 35}
 
-	var nome string = "Davide"
-	fmt.Println(nome)
+	//ages := [3]int{25, 30, 35} si può scrivere anche così
+	fmt.Println("ages: ",ages)
 
-	var booleano bool = true
-	fmt.Println(booleano)
 
+	//range delle slice
+	rangeOne := names[1:3] //va dell'elemento 1 fino all'elemento 3 escluso
+	rangeTwo := names[2:] //va dall'elemento 2 fino alla fine
+	rangeThree := names[:3] //va dall'inizio fino all'elemento 3 escluso
+
+	fmt.Println("rangeOne: ",rangeOne)
+	fmt.Println("rangeTwo: ",rangeTwo)
+	fmt.Println("rangeThree: ",rangeThree)
 	
 }
