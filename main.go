@@ -3,23 +3,29 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Hello, World!")
-
-	num := 10
-	fmt.Println(num)
-
-	var num2 int = 20
-	fmt.Println(num2)
-
-	// intero che va da -128 a 127
-	var num3 int8 = 127
-	fmt.Println(num3)
-
-	var nome string = "Davide"
-	fmt.Println(nome)
-
-	var booleano bool = true
-	fmt.Println(booleano)
-
 	
+	//while
+	fmt.Println("while")
+	x := 0
+	for x <10{
+		fmt.Println(x)
+		x++
+	}
+
+	// fro normale 
+	fmt.Println("for normale")
+	for i := 0; i < 10; i++ {
+		fmt.Println(i)
+	}
+
+	// forech
+	fmt.Println("forech")
+	names := []string{"Davide", "Marco", "Luca", "Andrea"}
+	for index, name := range names {
+		fmt.Println(index, name)
+	}
+	
+	// for _, name := range names { se non vuoi l'indice puoi usare _
+	// 	fmt.Println(name)
+	// }
 }
