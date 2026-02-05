@@ -1,25 +1,26 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"sort"
+	"strings"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
 
-	num := 10
-	fmt.Println(num)
+	// strings pacchetto per interagire con le stringhe
+	prova := "Hello word"
 
-	var num2 int = 20
-	fmt.Println(num2)
+	fmt.Println(strings.Contains(prova, "word"))
+	fmt.Println(strings.ToUpper(prova))
+	fmt.Println(strings.Index(prova, "word"))
 
-	// intero che va da -128 a 127
-	var num3 int8 = 127
-	fmt.Println(num3)
+	// sort pacchetto per ordinare slice
+	numeri := []int{5, 2, 3, 1, 4, 9, 8, 7, 6, 0}
 
-	var nome string = "Davide"
-	fmt.Println(nome)
+	sort.Ints(numeri)
+	fmt.Println(numeri)
 
-	var booleano bool = true
-	fmt.Println(booleano)
+	fmt.Println("posizione numero 5: ", sort.SearchInts(numeri, 5))
 
-	
 }
