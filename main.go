@@ -1,25 +1,41 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+	"strings"
+)
+
+func sayGreat(n string){
+	fmt.Println("Buongiorno  " + n)
+}
+
+func cycolNames(names []string, f func(string)){
+	for _, name := range names{
+		f(name)
+	}
+}
+
+func areaCerchio(r float64) float64{
+	return math.Pi * r * r
+}
+
+// ritorna più valori
+func gets(name string) (string, bool){
+	if strings.Contains(name, "i"){
+		return strings.ToUpper(name),true
+	}
+	return name, false
+}	
 
 func main() {
-	fmt.Println("Hello, World!")
+	names := []string{"Davide", "Giovanni", "Luca"}
+	cycolNames(names, sayGreat) // così facendo si può passare una funzione ad un altra funzione
 
-	num := 10
-	fmt.Println(num)
+	area1 := areaCerchio(5.23)
+	area2 := areaCerchio(6)
+	fmt.Printf("L'area del primo cerchio è %0.3f metr quella del secondo è %0.3f\n", area1, area2)
 
-	var num2 int = 20
-	fmt.Println(num2)
-
-	// intero che va da -128 a 127
-	var num3 int8 = 127
-	fmt.Println(num3)
-
-	var nome string = "Davide"
-	fmt.Println(nome)
-
-	var booleano bool = true
-	fmt.Println(booleano)
-
-	
+	name, ok := gets("Alessandra")
+	fmt.Printf("Il nome %s, contiene la lettera i? %t\n", name, ok)
 }
