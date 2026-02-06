@@ -29,13 +29,11 @@ func gets(name string) (string, bool){
 }	
 
 func main() {
-	names := []string{"Davide", "Giovanni", "Luca"}
-	cycolNames(names, sayGreat) // così facendo si può passare una funzione ad un altra funzione
+	
+	for _, name := range namse{
+		prova(name)
+	}
 
-	area1 := areaCerchio(5.23)
-	area2 := areaCerchio(6)
-	fmt.Printf("L'area del primo cerchio è %0.3f metr quella del secondo è %0.3f\n", area1, area2)
-
-	name, ok := gets("Alessandra")
-	fmt.Printf("Il nome %s, contiene la lettera i? %t\n", name, ok)
 }
+
+// per far funzionare il tutto basta scrivere nel terminale go run main.go prova.go
