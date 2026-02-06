@@ -31,4 +31,5 @@ func main() {
 	fmt.Println("rangeTwo: ",rangeTwo)
 	fmt.Println("rangeThree: ",rangeThree)
 	
+	mappe()
 }
