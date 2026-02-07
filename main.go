@@ -2,24 +2,50 @@ package main
 
 import "fmt"
 
+func cambia1(n string){
+	// in questo caso non cambia, perché non passo per riferimento, ma è come se passasse una "copia" del valore
+	n = "Filippo"
+}
+
+func aggintaMenu(m map[string]float64){
+	// nelle map è diverso, perchè "m" in questo caso è un riferimento alla mappa, e ogni valore è in una cella di memoria diversa
+	m["Margherita"] = 5.
+}
+
+func cambia2(n *string){
+	// qui gli abbimo passato il riferimento alla cella di memoria di name, cambiandoli poi il valore 
+	*n = "Filippo"
+}
+
 func main() {
-	fmt.Println("Hello, World!")
 
-	num := 10
-	fmt.Println(num)
+	name := "Davide"
+	
+	// passaggio per valore 
+	cambia1(name)
+	fmt.Println(name)
+	
 
-	var num2 int = 20
-	fmt.Println(num2)
 
-	// intero che va da -128 a 127
-	var num3 int8 = 127
-	fmt.Println(num3)
+	m := &name
+	fmt.Println("indirizzo di m",m)
+	fmt.Println("il valore di m",*m)
 
-	var nome string = "Davide"
-	fmt.Println(nome)
-
-	var booleano bool = true
-	fmt.Println(booleano)
+	//passaggio per riferimento
+	cambia2(m) // così gli abbiamo passato m, che in realtà è un riferimento alla cella di memoria di name
+	fmt.Println(name)
 
 	
+	
+	// mappe 
+	menu := map[string]float64{
+		"Funghi": 6.00,
+		"Diavola": 7.00,
+		"Capricciosa": 6.50,
+	}
+	
+	aggintaMenu(menu)
+	fmt.Println(menu)
+	
+
 }
