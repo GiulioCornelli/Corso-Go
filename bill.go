@@ -23,11 +23,19 @@ func (b bill) format() string {
 	fs := "Bill Breakdown: \n"
 	var total float64 = 0
 	for k, v := range b.items {
-		fs += fmt.Sprintf("%s...$%0.2f\n", k+":", v)
+		fs += fmt.Sprintf("%-25v ...$%0.2f\n", k+":", v)
 		total += v
 	}
 
 	fs += fmt.Sprintf("Tip: $%0.2f\n", b.tip)
 	fs += fmt.Sprintf("Total: $%0.2f", (b.tip + total))
 	return fs
+}
+
+func (b *bill) UpdateTip(tip float64) {
+	b.tip = tip
+}
+
+func (b *bill) addItem(name string, price float64) {
+	b.items[name] = price
 }
